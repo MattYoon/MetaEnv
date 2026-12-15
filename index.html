@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MetaEnv: Scaling World Complexity in Tool Environment Synthesis</title>
+  <meta name="description" content="Synthesized tool environments are far simpler than the services they imitate, keeping little state and few rules. In MetaEnv, a meta-agent infers the world behind each service and designs a pipeline tailored to it.">
+  <meta name="author" content="Dongkeun Yoon, Sagnik Das, Wei Zhu, Shabnam Ghadar, Peng Tang">
+  <link rel="canonical" href="https://mattyoon.github.io/MetaEnv/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MetaEnv: Scaling World Complexity in Tool Environment Synthesis">
+  <meta property="og:description" content="Synthesized tool environments are far simpler than the services they imitate. In MetaEnv, a meta-agent infers the world behind each service and designs a pipeline tailored to it.">
+  <meta property="og:url" content="https://mattyoon.github.io/MetaEnv/">
+  <meta property="og:image" content="https://mattyoon.github.io/MetaEnv/static/images/social_preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Overview of MetaEnv">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="citation_title" content="MetaEnv: Scaling World Complexity in Tool Environment Synthesis">
+  <meta name="citation_author" content="Yoon, Dongkeun">
+  <meta name="citation_author" content="Das, Sagnik">
+  <meta name="citation_author" content="Zhu, Wei">
+  <meta name="citation_author" content="Ghadar, Shabnam">
+  <meta name="citation_author" content="Tang, Peng">
+  <meta name="citation_publication_date" content="2026/12/09">
+  <meta name="citation_arxiv_id" content="2612.17495">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.17495">
+
+  <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/index.js"></script>
+</head>
+<body>
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <h1><span class="t1">MetaEnv:</span> <span class="t2">Scaling World Complexity in Tool Environment Synthesis</span></h1>
+      <p class="authors">
+        Dongkeun Yoon<sup>‡*</sup><span class="sep">·</span>Sagnik Das<sup>†</sup><span class="sep">·</span>Wei Zhu<sup>†</sup><span class="sep">·</span>Shabnam Ghadar<sup>†</sup><span class="sep">·</span>Peng Tang<sup>†**</sup>
+      </p>
+      <p class="affil"><span><sup>†</sup>AWS Agentic AI</span><span><sup>‡</sup>KAIST</span></p>
+      <p class="notes"><span><sup>*</sup>Work done while an intern at Amazon</span><span><sup>**</sup>Project lead</span></p>
+
+      <div class="links">
+        <a class="pill" href="https://arxiv.org/pdf/2612.17495" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+          Paper
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TL;DR -->
+  <section style="border-top: none; padding-top: 8px;">
+    <div class="wrap">
+      <div class="card tldr">
+        <div class="tldr-top">
+          <span class="eyebrow blue">TL;DR</span>
+        </div>
+        <h2>Scale the world, not just the tools.</h2>
+        <p class="summary">Synthesized tool environments are far simpler than the services they imitate, keeping little state and few rules. In MetaEnv, a meta-agent infers the world behind each service and designs a pipeline tailored to it.</p>
+        <div class="stats">
+          <div class="stat">
+            <div class="eyebrow">Built</div>
+            <div class="value">779<small>envs</small></div>
+            <div class="desc">with as much state as the largest prior environments</div>
+          </div>
+          <div class="stat">
+            <div class="eyebrow">On average</div>
+            <div class="value">3.6×</div>
+            <div class="desc">more rules than prior work</div>
+          </div>
+          <div class="stat">
+            <div class="eyebrow">On average</div>
+            <div class="value">8.2×</div>
+            <div class="desc">more rules that span collections</div>
+          </div>
+          <div class="stat">
+            <div class="eyebrow">At least</div>
+            <div class="value">+11.4<small>pts</small></div>
+            <div class="desc">over the strongest prior synthesis method, on all three backbones</div>
+          </div>
+        </div>
+      </div>
+
+      <details class="card abstract">
+        <summary>Abstract</summary>
+        <div class="abstract-body">
+          <p>Training tool-use agents built on large language models (LLMs) requires executable environments. Recent work scales the number of synthesized environments and tools but overlooks world complexity, the amount of <em>state</em> and <em>rules</em> in each environment. As a result, these environments are far simpler than the real services they imitate. To close this gap, we propose scaling world complexity, which raises two challenges. First, source documentation such as API references describes a service’s interface rather than its world. Second, complex worlds call for a synthesis pipeline tailored to each service. To address them, we present MetaEnv, in which a meta-agent (1) infers the state and rules the source documentation leaves implicit and (2) designs and orchestrates a pipeline of LLM subagents tailored to each service. With MetaEnv, we build 779 environments that keep as much state as the largest prior environments and enforce 3.6× more rules and 8.2× more rules that depend on other types of records than prior work on average. Across three LLM backbones, agents trained with MetaEnv outperform those trained on the strongest prior synthesis method by at least 11.4 points on average across four stateful tool-use benchmarks. Analyses show that both components of MetaEnv raise world complexity and that higher complexity yields stronger agents, identifying it as an overlooked axis for scaling environment synthesis.</p>
+        </div>
+      </details>
+
+      <div class="teaser" style="margin-top: 56px;">
+        <a href="static/images/fig1_merge_tool.png" target="_blank" rel="noopener">
+          <img src="static/images/fig1_merge_tool.webp" width="2400" height="1179" alt="The merge tool of a GitHub environment as synthesized by AWM, Agent-World, EnvFactory, and MetaEnv, with the database collections of each environment">
+        </a>
+      </div>
+      <p class="teaser-caption">The merge tool of a GitHub environment, as synthesized by four methods. Only MetaEnv’s merge checks branch protection, reviews, and CI runs before merging.</p>
+    </div>
+  </section>
+
+  <!-- World complexity -->
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2 class="section-title">Synthesized environments are too simple</h2>
+        <p class="section-lead">World complexity is the amount of state an environment keeps and the rules it enforces over that state. We measure it three ways.</p>
+        <div class="defs">
+          <div class="def">
+            <span class="chip blue">State</span>
+            <p><strong>State size.</strong> Collections of service records in the database, such as pull requests or reviews.</p>
+          </div>
+          <div class="def">
+            <span class="chip amber">Rules</span>
+            <p><strong>Rule size.</strong> Fields of the state a tool checks to decide whether a call is valid.</p>
+          </div>
+          <div class="def">
+            <span class="chip purple">Relational</span>
+            <p><strong>Relational rule size.</strong> Those fields that lie in collections other than the one the tool acts on.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="figure-box">
+          <img src="static/images/fig2_world_complexity.webp" width="1400" height="538" loading="lazy" alt="Bar charts of state size, rule size, and relational rule size for MetaEnv, Agent-World, EnvScaler, AWM, and EnvFactory">
+        </div>
+        <p class="fig-note">Every prior method falls short on at least two of the three. MetaEnv is strong on all three.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="alt">
+    <div class="wrap">
+      <h2 class="section-title">How it works</h2>
+      <div class="card figure-card" style="margin-top: 24px;">
+        <a href="static/images/fig3_overview.png" target="_blank" rel="noopener">
+          <img src="static/images/fig3_overview.webp" width="2400" height="1184" loading="lazy" alt="Overview of MetaEnv compared with prior work: world inference produces a blueprint, and pipeline design builds and validates the environment">
+        </a>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><p><strong>World inference.</strong> The meta-agent infers the state and rules the documentation leaves implicit and records them in a <strong>blueprint</strong>.</p></div>
+        <div class="step"><span class="num">2</span><p><strong>Pipeline design.</strong> It designs a pipeline of builder subagents <strong>tailored to each service</strong> and orchestrates them.</p></div>
+        <div class="step"><span class="num">3</span><p><strong>Validation.</strong> The environment is <strong>validated by execution</strong>. Failures are repaired or the plan is revised until it passes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section>
+    <div class="wrap">
+      <h2 class="section-title">Results</h2>
+      <div class="stack" style="margin-top: 24px;">
+
+        <div class="card result-card">
+          <span class="eyebrow">Mean Pass@1 (%) · 4 benchmarks · 3 backbones</span>
+          <h3>Highest average on every backbone</h3>
+          <p class="text">With SFT and RL, MetaEnv leads on <strong>11 of 12</strong> splits on Qwen3-8B and on <strong>all 12</strong> on Qwen3-14B.</p>
+          <div class="table-scroll">
+<table class="results-table main-table">
+<thead>
+<tr>
+<th rowspan="2" class="model-col">Model</th>
+<th colspan="4" class="group">τ<sup>2</sup>-Bench</th>
+<th colspan="5" class="group">VITA-Bench</th>
+<th colspan="4" class="group">CAR-bench</th>
+<th colspan="3" class="group">MCPMark</th>
+<th colspan="1" class="group all-col">All</th>
+</tr>
+<tr>
+<th>Air.</th>
+<th>Ret.</th>
+<th>Tel.</th>
+<th class="avg-col">Avg.</th>
+<th>Cross</th>
+<th>Deliv.</th>
+<th>Inst.</th>
+<th>OTA</th>
+<th class="avg-col">Avg.</th>
+<th>Base</th>
+<th>Hall.</th>
+<th>Dis.</th>
+<th class="avg-col">Avg.</th>
+<th>FS</th>
+<th>PG</th>
+<th class="avg-col">Avg.</th>
+<th class="all-col">Avg.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="backbone"><td colspan="18">Qwen3-8B</td></tr>
+<tr><th scope="row">Qwen3-8B</th><td>40.5</td><td>56.6</td><td>38.2</td><td class="avg-col">45.1</td><td>1.5</td><td>19.8</td><td>16.5</td><td>12.0</td><td class="avg-col">12.5</td><td>33.5</td><td>32.0</td><td>27.0</td><td class="avg-col">30.8</td><td>1.7</td><td>6.0</td><td class="avg-col">3.9</td><td class="all-col">23.1</td></tr>
+<tr><th scope="row">EnvFactory</th><td>46.5</td><td>61.8</td><td>37.1</td><td class="avg-col">48.5</td><td>2.5</td><td>29.0</td><td>14.8</td><td>7.3</td><td class="avg-col">13.4</td><td>35.5</td><td>26.5</td><td>29.0</td><td class="avg-col">30.3</td><td>4.2</td><td>3.6</td><td class="avg-col">3.9</td><td class="all-col">24.0</td></tr>
+<tr><th scope="row">EnvScaler</th><td>41.5</td><td>63.4</td><td>40.6</td><td class="avg-col">48.5</td><td>4.5</td><td>34.5</td><td>20.8</td><td>14.0</td><td class="avg-col">18.5</td><td>39.5</td><td>28.0</td><td>27.0</td><td class="avg-col">31.5</td><td><strong>12.5</strong></td><td>9.5</td><td class="avg-col">11.0</td><td class="all-col">27.4</td></tr>
+<tr><th scope="row">AgentSkiller</th><td>41.0</td><td>63.6</td><td><u>62.1</u></td><td class="avg-col">55.6</td><td>0.5</td><td>21.8</td><td>8.5</td><td>7.5</td><td class="avg-col">9.6</td><td>43.5</td><td><u>36.0</u></td><td><u>38.0</u></td><td class="avg-col"><u>39.2</u></td><td>3.3</td><td>10.7</td><td class="avg-col">7.0</td><td class="all-col">27.9</td></tr>
+<tr><th scope="row">AWM</th><td>30.0</td><td>36.4</td><td>10.3</td><td class="avg-col">25.6</td><td>2.5</td><td>22.0</td><td>19.0</td><td>14.3</td><td class="avg-col">14.5</td><td>34.0</td><td>30.0</td><td>28.0</td><td class="avg-col">30.7</td><td>5.8</td><td>7.1</td><td class="avg-col">6.5</td><td class="all-col">19.3</td></tr>
+<tr class="ours"><th scope="row">MetaEnv (SFT)</th><td><u>49.0</u></td><td><u>68.9</u></td><td>49.1</td><td class="avg-col"><u>55.7</u></td><td><u>7.3</u></td><td><strong>39.8</strong></td><td><u>33.8</u></td><td><u>27.0</u></td><td class="avg-col"><u>27.0</u></td><td><u>45.5</u></td><td>31.0</td><td>37.0</td><td class="avg-col">37.8</td><td><u>11.7</u></td><td><u>13.1</u></td><td class="avg-col"><strong>12.4</strong></td><td class="all-col"><u>33.2</u></td></tr>
+<tr class="ours"><th scope="row">MetaEnv (SFT + RL)</th><td><strong>66.0</strong></td><td><strong>80.0</strong></td><td><strong>74.6</strong></td><td class="avg-col"><strong>73.5</strong></td><td><strong>7.8</strong></td><td><u>39.5</u></td><td><strong>38.0</strong></td><td><strong>30.8</strong></td><td class="avg-col"><strong>29.0</strong></td><td><strong>53.0</strong></td><td><strong>37.5</strong></td><td><strong>44.0</strong></td><td class="avg-col"><strong>44.8</strong></td><td>7.5</td><td><strong>15.5</strong></td><td class="avg-col"><u>11.5</u></td><td class="all-col"><strong>39.7</strong></td></tr>
+<tr class="backbone"><td colspan="18">Qwen3-14B</td></tr>
+<tr><th scope="row">Qwen3-14B</th><td>45.5</td><td>61.2</td><td>35.5</td><td class="avg-col">47.4</td><td>6.0</td><td>29.3</td><td>29.5</td><td>16.5</td><td class="avg-col">20.3</td><td>42.5</td><td>37.0</td><td>31.0</td><td class="avg-col">36.8</td><td>2.5</td><td>10.7</td><td class="avg-col">6.6</td><td class="all-col">27.8</td></tr>
+<tr><th scope="row">AgentSkiller</th><td><u>60.5</u></td><td><u>81.8</u></td><td><u>74.6</u></td><td class="avg-col"><u>72.3</u></td><td>3.3</td><td>25.8</td><td>28.8</td><td>13.5</td><td class="avg-col">17.8</td><td>48.5</td><td><u>49.0</u></td><td>33.0</td><td class="avg-col"><u>43.5</u></td><td>5.0</td><td>13.1</td><td class="avg-col">9.1</td><td class="all-col">35.7</td></tr>
+<tr><th scope="row">AWM</th><td>34.0</td><td>60.1</td><td>14.0</td><td class="avg-col">36.0</td><td>6.0</td><td>31.3</td><td>32.8</td><td>21.0</td><td class="avg-col">22.8</td><td>41.5</td><td>38.0</td><td>32.0</td><td class="avg-col">37.2</td><td>5.0</td><td>10.7</td><td class="avg-col">7.9</td><td class="all-col">26.0</td></tr>
+<tr class="ours"><th scope="row">MetaEnv (SFT)</th><td>57.5</td><td>80.5</td><td>67.3</td><td class="avg-col">68.4</td><td><strong>15.5</strong></td><td><strong>43.3</strong></td><td><u>33.5</u></td><td><u>34.0</u></td><td class="avg-col"><u>31.6</u></td><td><u>51.5</u></td><td>30.0</td><td><u>43.0</u></td><td class="avg-col">41.5</td><td><u>14.2</u></td><td><u>16.7</u></td><td class="avg-col"><u>15.4</u></td><td class="all-col"><u>39.2</u></td></tr>
+<tr class="ours"><th scope="row">MetaEnv (SFT + RL)</th><td><strong>73.5</strong></td><td><strong>86.2</strong></td><td><strong>77.8</strong></td><td class="avg-col"><strong>79.2</strong></td><td><u>12.5</u></td><td><u>40.5</u></td><td><strong>41.7</strong></td><td><strong>39.0</strong></td><td class="avg-col"><strong>33.4</strong></td><td><strong>65.0</strong></td><td><strong>58.5</strong></td><td><strong>49.0</strong></td><td class="avg-col"><strong>57.5</strong></td><td><strong>15.0</strong></td><td><strong>21.4</strong></td><td class="avg-col"><strong>18.2</strong></td><td class="all-col"><strong>47.1</strong></td></tr>
+<tr class="backbone"><td colspan="18">Gemma-4-E4B-it</td></tr>
+<tr><th scope="row">Gemma-4-E4B-it</th><td><u>57.0</u></td><td>68.0</td><td>20.6</td><td class="avg-col">48.5</td><td>0.5</td><td>6.0</td><td>5.3</td><td>4.3</td><td class="avg-col">4.0</td><td><strong>60.5</strong></td><td>45.0</td><td><strong>48.0</strong></td><td class="avg-col"><strong>51.2</strong></td><td>4.2</td><td>9.5</td><td class="avg-col">6.9</td><td class="all-col">27.7</td></tr>
+<tr><th scope="row">EnvFactory<sup>*</sup></th><td>41.0</td><td>68.0</td><td>27.9</td><td class="avg-col">45.6</td><td>2.0</td><td>27.5</td><td>15.5</td><td>13.8</td><td class="avg-col">14.7</td><td>40.0</td><td>36.5</td><td>30.0</td><td class="avg-col">35.5</td><td>2.5</td><td><u>10.7</u></td><td class="avg-col">6.6</td><td class="all-col">25.6</td></tr>
+<tr><th scope="row">EnvScaler<sup>*</sup></th><td>48.5</td><td>71.7</td><td>16.7</td><td class="avg-col">45.6</td><td>3.8</td><td>27.5</td><td>18.5</td><td>19.0</td><td class="avg-col">17.2</td><td>37.5</td><td>33.0</td><td>34.0</td><td class="avg-col">34.8</td><td>5.0</td><td>6.0</td><td class="avg-col">5.5</td><td class="all-col">25.8</td></tr>
+<tr class="ours"><th scope="row">MetaEnv (SFT)</th><td>48.5</td><td><u>77.6</u></td><td><u>75.2</u></td><td class="avg-col"><u>67.1</u></td><td><strong>8.3</strong></td><td><strong>35.5</strong></td><td><strong>31.0</strong></td><td><u>28.0</u></td><td class="avg-col"><strong>25.7</strong></td><td>49.5</td><td><u>52.0</u></td><td>37.0</td><td class="avg-col">46.2</td><td><u>6.7</u></td><td><strong>13.1</strong></td><td class="avg-col"><u>9.9</u></td><td class="all-col"><u>37.2</u></td></tr>
+<tr class="ours"><th scope="row">MetaEnv (SFT + RL)</th><td><strong>62.7</strong></td><td><strong>80.7</strong></td><td><strong>82.2</strong></td><td class="avg-col"><strong>75.2</strong></td><td><u>4.8</u></td><td><u>34.0</u></td><td><u>29.0</u></td><td><strong>29.3</strong></td><td class="avg-col"><u>24.3</u></td><td><u>54.0</u></td><td><strong>53.7</strong></td><td><u>42.7</u></td><td class="avg-col"><u>50.1</u></td><td><strong>9.2</strong></td><td><u>10.7</u></td><td class="avg-col"><strong>10.0</strong></td><td class="all-col"><strong>39.9</strong></td></tr>
+</tbody>
+</table>
+          </div>
+          <p class="table-note">Best per backbone in <strong>bold</strong>, second best <u>underlined</u>. <sup>*</sup>Gemma-4-E4B-it fine-tuned on the baseline’s released data with our SFT recipe.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Analysis -->
+  <section class="alt">
+    <div class="wrap">
+      <h2 class="section-title">Analysis</h2>
+      <div class="stack" style="margin-top: 24px;">
+
+        <div class="card panel-wide">
+          <div>
+            <div class="table-scroll">
+<table class="results-table small-table">
+<thead>
+<tr>
+<th rowspan="2"></th>
+<th colspan="3" class="group">Pass@1</th>
+<th colspan="2" class="group">Tasks</th>
+</tr>
+<tr>
+<th>τ<sup>2</sup></th>
+<th>VITA</th>
+<th>CAR</th>
+<th>Calls</th>
+<th>Pass@5</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Base</th><td>45.1</td><td>16.1</td><td>30.8</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">EnvScaler</th><td>47.5</td><td>27.3</td><td>34.7</td><td>4.97</td><td>73.6</td></tr>
+<tr class="ours"><th scope="row">MetaEnv</th><td><strong>57.6</strong></td><td><strong>32.3</strong></td><td><strong>39.3</strong></td><td>8.44</td><td>49.7</td></tr>
+</tbody>
+</table>
+            </div>
+          </div>
+          <div>
+            <span class="eyebrow">Same recipe · Qwen3-8B, SFT</span>
+            <h3>Same recipe, stronger agent</h3>
+            <p class="text">With our task generation and SFT recipe applied to both, MetaEnv’s environments beat EnvScaler’s by <strong>10.1</strong>, <strong>5.0</strong>, and <strong>4.6</strong> points.</p>
+            <p class="table-note">3,000 tasks from 191 environments each. VITA excludes its cross-domain subset. Pass@5 is that of Qwen3-235B-A22B.</p>
+          </div>
+        </div>
+
+        <div class="card panels two">
+          <div class="panel">
+            <div class="visual"><img src="static/images/fig5_gains_by_writes.webp" width="1400" height="1012" loading="lazy" alt="Line chart of Pass@1 gain over Qwen3-8B on tau2-Bench by number of write actions, for EnvFactory, EnvScaler, and MetaEnv"></div>
+            <span class="eyebrow"><span class="greek">τ</span><sup>2</sup>-Bench, by write actions</span>
+            <h3>Gains grow with more writes</h3>
+            <p class="text">The gain over Qwen3-8B rises from <strong>10.6</strong> points on tasks that change no state to <strong>43.0</strong> on tasks with four or more writes.</p>
+          </div>
+          <div class="panel">
+            <div class="visual"><img src="static/images/fig4_read_behavior.webp" width="1400" height="709" loading="lazy" alt="Bar charts of write arguments from earlier results, chains of three or more calls, and reads per write for MetaEnv, EnvFactory, and EnvScaler"></div>
+            <span class="eyebrow">Training trajectories</span>
+            <h3>Agents check the state first</h3>
+            <p class="text"><strong>45%</strong> of the arguments passed to write tools come from earlier tool results, against at most 26% in prior data.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Ablations -->
+  <section>
+    <div class="wrap">
+      <h2 class="section-title">Ablations</h2>
+      <div class="stack" style="margin-top: 24px;">
+
+        <div class="card panels two">
+          <div class="panel">
+            <div class="visual"><div class="table-scroll">
+<table class="results-table small-table">
+<thead>
+<tr>
+<th rowspan="2"></th>
+<th colspan="3" class="group">World complexity</th>
+<th colspan="3" class="group">Pass@1</th>
+</tr>
+<tr>
+<th>State</th>
+<th>Rule</th>
+<th>Relational</th>
+<th>τ<sup>2</sup></th>
+<th>VITA</th>
+<th>CAR</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">MetaEnv</th><td>17.6</td><td>2.59</td><td>0.72</td><td>57.6</td><td>32.3</td><td>39.3</td></tr>
+<tr><th scope="row" class="indent">w/o world inference</th><td>11.7</td><td>2.11</td><td>0.38</td><td>48.0</td><td>26.3</td><td>33.3</td></tr>
+<tr><th scope="row" class="indent">w/o pipeline design</th><td>11.0</td><td>2.38</td><td>0.39</td><td>48.9</td><td>27.7</td><td>34.7</td></tr>
+<tr><th scope="row" class="indent">w/o both</th><td>8.4</td><td>2.14</td><td>0.29</td><td>49.9</td><td>26.7</td><td>33.3</td></tr>
+</tbody>
+</table>
+            </div></div>
+            <span class="eyebrow">Without each stage · 70 seeds</span>
+            <h3>Both stages add complexity</h3>
+            <p class="text">Removing world inference or pipeline design shrinks the state and the relational rules, and lowers τ<sup>2</sup>-Bench accuracy by <strong>8.7</strong> to <strong>9.6</strong> points.</p>
+            <p class="table-note">VITA excludes its cross-domain subset.</p>
+          </div>
+          <div class="panel">
+            <div class="visual"><img src="static/images/fig6_data_ablation.webp" width="1400" height="877" loading="lazy" alt="Bar charts of Pass@1 on VITA-Bench and tau2-Bench for full environments and variants with few rules, small state, or both"></div>
+            <span class="eyebrow">Reduced worlds · Qwen3-8B</span>
+            <h3>State and rules both matter</h3>
+            <p class="text">Full environments beat every reduced variant by at least <strong>6.3</strong> points on VITA-Bench and <strong>3.7</strong> on τ<sup>2</sup>-Bench.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section id="bibtex" class="alt">
+    <div class="wrap">
+      <h2 class="section-title">BibTeX</h2>
+      <div class="bibtex" style="margin-top: 20px;">
+        <div class="bibtex-head">
+          <span>arXiv preprint</span>
+          <button class="copy-btn" type="button" onclick="copyBibTeX(this)" aria-label="Copy BibTeX">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="copy-text">Copy</span>
+          </button>
+        </div>
+<pre id="bibtex-code">@misc{yoon2026metaenvscalingworldcomplexity,
+  title         = {MetaEnv: Scaling World Complexity in Tool Environment Synthesis},
+  author        = {Dongkeun Yoon and Sagnik Das and Wei Zhu and Shabnam Ghadar and Peng Tang},
+  year          = {2026},
+  eprint        = {2612.17495},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.17495}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>MetaEnv</strong> · AWS Agentic AI · KAIST
+  </div>
+</footer>
+
+</body>
+</html>
